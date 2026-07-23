@@ -6,8 +6,9 @@ import { login } from "@/lib/api";
 import { setStoredToken } from "@/lib/auth";
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("admin@infnova.tech");
-  const [password, setPassword] = useState("InternChallenge2026!");
+  // Initialized to empty strings so fields are blank on page load
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -20,10 +21,8 @@ export default function LoginPage() {
     setError("");
 
     try {
-      // 1. Send credentials to live endpoint
       const response = await login({ email, password });
 
-      // 2. Extract JWT token from response payload
       const token =
         response.token ||
         response.accessToken ||
@@ -31,10 +30,7 @@ export default function LoginPage() {
         response.data?.accessToken;
 
       if (token) {
-        // 3. Store valid token for Axios interceptor
         setStoredToken(token);
-
-        // 4. Navigate safely to dashboard
         router.push("/dashboard");
       } else {
         setError("Login succeeded, but no access token was returned.");
@@ -75,9 +71,11 @@ export default function LoginPage() {
               type="email"
               required
               value={email}
+              placeholder="admin@infnova.tech"
+              autoComplete="off"
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 block w-full rounded-lg bg-blue-50/50 px-3 py-2 text-sm text-gray-900 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+              className="mt-1 block w-full rounded-lg bg-blue-50/50 px-3 py-2 text-sm text-gray-900 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400"
+             />
           </div>
 
           <div>
@@ -89,8 +87,10 @@ export default function LoginPage() {
                 type={showPassword ? "text" : "password"}
                 required
                 value={password}
+                placeholder="Enter your password"
+                autoComplete="new-password"
                 onChange={(e) => setPassword(e.target.value)}
-                className="block w-full rounded-lg bg-blue-50/50 px-3 py-2 text-sm text-gray-900 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 pr-10"
+                className="block w-full rounded-lg bg-blue-50/50 px-3 py-2 text-sm text-gray-900 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 pr-10 placeholder:text-gray-400"
               />
               <button
                 type="button"
