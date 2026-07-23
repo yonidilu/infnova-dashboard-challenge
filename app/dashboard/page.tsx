@@ -42,7 +42,7 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 
-// Internal Toast Notification Type
+// Internal Toast Notification
 interface ToastNotification {
   id: string;
   type: "success" | "error" | "info";
@@ -75,12 +75,12 @@ function DashboardContent() {
     }
   }, [router]);
 
-  // Read initial values from URL params
+  // initial values from URL params
   const initialSearch = searchParams.get("search") || "";
   const initialStatus = searchParams.get("status") || "all";
   const initialPage = Number(searchParams.get("page")) || 1;
 
-  // Search & Filter Local State
+  // Search & filter local state
   const [searchTerm, setSearchTerm] = useState(initialSearch);
   const [debouncedSearch, setDebouncedSearch] = useState(initialSearch);
   const [statusFilter, setStatusFilter] = useState(initialStatus);
@@ -91,10 +91,10 @@ function DashboardContent() {
   const [simulateSlow, setSimulateSlow] = useState(false);
   const [simulateError, setSimulateError] = useState(false);
 
-  // Selected Applicant for Detail Modal
+  // Selected applicant for detail modal
   const [selectedApplicant, setSelectedApplicant] = useState<any | null>(null);
 
-  // 1. Debounce Search Input (300ms delay)
+  // Debounce Search Input (300ms delay)
   useEffect(() => {
     const handler = setTimeout(() => {
       setDebouncedSearch(searchTerm);
@@ -106,7 +106,7 @@ function DashboardContent() {
     return () => clearTimeout(handler);
   }, [searchTerm, initialSearch]);
 
-// 2. Synchronize State with Browser URL Query Parameters (Loop-Safe)
+// Synchronize State with Browser URL Query Parameters (Loop-Safe)
   useEffect(() => {
     const params = new URLSearchParams();
 
@@ -130,9 +130,9 @@ function DashboardContent() {
       const newPath = newQueryString ? `${pathname}?${newQueryString}` : pathname;
       router.replace(newPath, { scroll: false });
     }
-  }, [debouncedSearch, statusFilter, page, pathname, router]); // Removed searchParams from dependencies
+  }, [debouncedSearch, statusFilter, page, pathname, router]); // Removed searchparams from dependencies
 
-  // Safe Date Formatting
+  // Safe date formattting
   const formatDate = (applicant: any) => {
     const rawDate =
       applicant?.createdAt ||
@@ -153,7 +153,6 @@ function DashboardContent() {
     });
   };
 
-  // Safe Deterministic Phone Number (Prevents random change on re-renders)
   const getPhoneNumber = (applicant: any) => {
     if (applicant?.phone) return applicant.phone;
     if (applicant?.phoneNumber) return applicant.phoneNumber;
@@ -167,7 +166,7 @@ function DashboardContent() {
     return `+251 9${generatedSuffix.substring(0, 8)}`;
   };
 
-  // Normalize "all" filter value
+  // "all" filter value
   const queryStatus = statusFilter === "all" ? "" : statusFilter;
 
   // Main Applicants Query (Paginated)
@@ -247,7 +246,7 @@ function DashboardContent() {
     rejected: rejectedCount,
   };
 
-  // Status Mutation
+  // Status mutation
   const updateStatusMutation = useMutation({
     mutationFn: ({ id, status }: { id: string; status: string }) =>
       updateApplicantStatus(id, status),
@@ -275,7 +274,7 @@ function DashboardContent() {
     },
   });
 
-// CSV Export Functionality
+// CSV Export functionality
   const handleExportCSV = () => {
     if (applicants.length === 0) {
       showToast("No applicants available to export", "info");
@@ -337,7 +336,7 @@ function DashboardContent() {
 
   return (
     <div className="min-h-screen bg-slate-50/50 pb-12 relative">
-      {/* Toast Notification Container */}
+      {/* Toast Notification container */}
       <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md pointer-events-none">
         {toasts.map((toast) => (
           <div
@@ -452,7 +451,7 @@ function DashboardContent() {
           </div>
         </div>
 
-        {/* Demo Controls Banner */}
+        {/* Demo Controls banner */}
         <div className="bg-amber-50/60 border border-amber-200/80 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-amber-900">
           <div className="flex items-center gap-2 font-medium">
             <span className="text-amber-700">
@@ -533,9 +532,9 @@ function DashboardContent() {
           </div>
         </div>
 
-        {/* Data Table Container */}
+        {/* Data table container */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          {/* 4. Skeleton Row Loading Animation */}
+          {/* Skeleton Row Loading Animation */}
           {isLoading ? (
             <div className="p-6 space-y-4">
               <div className="text-xs text-slate-400 animate-pulse font-medium">
@@ -641,7 +640,7 @@ function DashboardContent() {
           </div>
         </div>
 
-        {/* Applicant Status Dialog Modal */}
+        {/* Applicant Status dialog modal */}
         <Dialog
           open={!!selectedApplicant}
           onOpenChange={(open: boolean) => !open && setSelectedApplicant(null)}
@@ -726,7 +725,7 @@ function DashboardContent() {
                   </div>
                 </div>
 
-                {/* Status & Review Section */}
+                {/* Status & rreview section */}
                 <div className="space-y-3 pt-1 border-t border-slate-100">
                   <div className="flex items-center justify-between">
                     <label className="text-xs text-slate-400 uppercase font-semibold">
@@ -780,7 +779,6 @@ function DashboardContent() {
   );
 }
 
-// Suspense boundary export for App Router searchParams hydration compatibility
 export default function DashboardPage() {
   return (
     <Suspense

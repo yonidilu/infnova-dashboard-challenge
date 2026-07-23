@@ -16,7 +16,7 @@ export const api = axios.create({
   },
 });
 
-// Request Interceptor: Attach Bearer Token if available
+// Reqeust Interceptor
 api.interceptors.request.use((config) => {
   const token = getStoredToken();
   if (token && config.headers) {
@@ -25,7 +25,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Response Interceptor: Handle 401 Session Expiration automatically
+// Response Interceptor: Handle 401 Session Expiration
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -57,13 +57,13 @@ export interface LoginCredentials {
   password?: string;
 }
 
-// 1. Authenticate with backend
+// Authenticate with backend
 export async function login(credentials: LoginCredentials) {
   const response = await api.post("/auth/login", credentials);
   return response.data;
 }
 
-// 2. Fetch applicants list & apply local persistence overrides
+// Fetch applicants list & apply local persistence overrides
 export async function fetchApplicants({
   page = 1,
   limit = 10,
@@ -97,7 +97,7 @@ export async function fetchApplicants({
   const response = await api.get(`/applicants?${queryParams.toString()}`);
   const result = response.data;
 
-  // Merge local overrides so locally saved updates persist across refreshes/restarts
+  // Merge local overrides (saved updates)
   const overrides = getLocalApplicantOverrides();
   if (result && Array.isArray(result.data)) {
     result.data = result.data.map((applicant: any) => {
@@ -111,13 +111,13 @@ export async function fetchApplicants({
   return result;
 }
 
-// 3. Update applicant status & save to local storage
+// Update applicant status & save to local storage
 export async function updateApplicantStatus(id: string, status: string) {
   if (!id || id === "undefined") {
     throw new Error("Invalid applicant ID provided.");
   }
 
-  // Save the status update to localStorage immediately
+  // Save the status update
   saveApplicantOverride(id, status);
 
   try {
@@ -136,7 +136,7 @@ export async function updateApplicantStatus(id: string, status: string) {
         throw err2;
       }
     }
-    // Return an optimistic response if the backend patch fails or is simulated
+    // Return a response if the backend patch fails
     return { success: true, id, status };
   }
 }

@@ -6,7 +6,7 @@ import { login } from "@/lib/api";
 import { setStoredToken } from "@/lib/auth";
 
 export default function LoginPage() {
-  // Initialized to empty strings so fields are blank on page load
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);

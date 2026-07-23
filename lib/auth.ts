@@ -1,7 +1,7 @@
 const TOKEN_KEY = "infnova_auth_token";
 const APPLICANT_OVERRIDES_KEY = "applicant_status_overrides";
 
-// --- Auth Token Management ---
+// Auth token management 
 
 export const getStoredToken = (): string | null => {
   if (typeof window === "undefined") return null;
@@ -20,7 +20,7 @@ export const removeStoredToken = (): void => {
   }
 };
 
-// --- Applicant Status Overrides Persistence ---
+// Applicant status overrides persistence
 
 export const getLocalApplicantOverrides = (): Record<string, string> => {
   if (typeof window === "undefined") return {};
